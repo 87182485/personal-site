@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HubSpot Reporting Dashboard — Gary (Fanggeng) Yang</title>
-<meta name="description" content="Case study: Gary (Fanggeng) Yang's work as a senior software engineer on HubSpot's reporting dashboards — dashboard-level filters, KPI tiles, chart rendering and drill-downs, shown as a working replica.">
+<meta name="description" content="Case study: Gary (Fanggeng) Yang's work as a senior software engineer on HubSpot's reporting dashboards — dashboard-level filter integration and an embeddable dashboard render library, shown as a working replica.">
 <link rel="canonical" href="https://www.fanggengyang.com/work/hubspot-reporting/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.fanggengyang.com/work/hubspot-reporting/">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.classList.remove('no-js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CreativeWork","name":"HubSpot Reporting Dashboard — case study","url":"https://www.fanggengyang.com/work/hubspot-reporting/","author":{"@type":"Person","name":"Gary Yang","alternateName":"Fanggeng Yang","url":"https://www.fanggengyang.com/"},"about":["Reporting dashboards","Data visualization","HubSpot"],"inLanguage":"en"}
+{"@context":"https://schema.org","@type":"CreativeWork","name":"HubSpot Reporting Dashboard — case study","url":"https://www.fanggengyang.com/work/hubspot-reporting/","author":{"@type":"Person","name":"Gary Yang","alternateName":"Fanggeng Yang","url":"https://www.fanggengyang.com/"},"about":["Reporting dashboards","Dashboard filters","Embeddable render library","Data visualization","HubSpot"],"inLanguage":"en"}
 </script>
 </head>
 <body>
@@ -35,7 +35,7 @@
 <h1 class="case">Reporting dashboards that answer “how are we doing?” in one screen.</h1>
 <dl class="case-facts">
 <div><dt>Role</dt><dd>Senior Software Engineer, Reporting Dashboard</dd></div>
-<div><dt>What I built</dt><dd>[Describe your dashboard work: filters, chart rendering, drill-downs, performance]</dd></div>
+<div><dt>What I built</dt><dd>Integrated dashboard-level filters, so one set of filters applies to every report on a dashboard. Turned the dashboard into a render library that other apps can embed, with the same reports, charts and filters.</dd></div>
 </dl>
 </header>
 
@@ -52,8 +52,8 @@
 
 <section class="notes" aria-label="Build notes">
 <header><span class="count" data-note-count>Build notes</span><span style="display: flex; gap: 4px"><button class="nav-btn" data-note-prev aria-label="Previous note">‹</button><button class="nav-btn" data-note-next aria-label="Next note">›</button></span></header>
-<article class="note" data-note="1"><h3>Dashboards &amp; saved views</h3><div class="commit">feat(dashboards): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. dashboard library, sharing, permissions]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
-<article class="note" data-note="2"><h3>Dashboard-level filters</h3><div class="commit">feat(filters): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. one filter state applied to every report on the dashboard]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="1"><h3>Dashboards &amp; saved views</h3><div class="commit">feat(dashboards): [one-line summary of what you shipped]</div><p><b>My part:</b> Turned the dashboard into an embeddable render library, so other apps can drop in a full dashboard with its reports, charts and filters.</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="2"><h3>Dashboard-level filters</h3><div class="commit">feat(filters): [one-line summary of what you shipped]</div><p><b>My part:</b> Built the dashboard filter integration: one filter state, set once, applied to every report on the dashboard.</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
 <article class="note" data-note="3"><h3>KPI tiles</h3><div class="commit">feat(kpi): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. period-over-period deltas, formatting rules]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
 <article class="note" data-note="4"><h3>Chart rendering</h3><div class="commit">perf(charts): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. chart types, tooltips, comparison series, large-dataset performance]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
 <article class="note" data-note="5"><h3>Drill-down</h3><div class="commit">feat(drilldown): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. click any segment to filter the whole dashboard]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
