@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Reporting: Reports and Dashboards from a Conversation — Gary (Fanggeng) Yang</title>
+<meta name="description" content="Case study: Gary (Fanggeng) Yang's current work on agentic reporting — generating individual reports and dashboards through conversation, with backend integration, an MCP server and HTML visualization artifacts, shown as a working replica.">
+<link rel="canonical" href="https://www.fanggengyang.com/work/agentic-reporting/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.fanggengyang.com/work/agentic-reporting/">
+<meta property="og:title" content="Agentic Reporting — Gary (Fanggeng) Yang">
+<meta property="og:description" content="Ask for a report, get a working dashboard: a replica of the agentic reporting system I'm building, with notes on which parts I built.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Agentic reporting — case study","url":"https://www.fanggengyang.com/work/agentic-reporting/","author":{"@type":"Person","name":"Gary Yang","alternateName":"Fanggeng Yang","url":"https://www.fanggengyang.com/"},"about":["AI agents","Agentic reporting","Conversational analytics","Model Context Protocol (MCP)","MCP server","Report and dashboard generation","HTML data visualization","Backend integration"],"inLanguage":"en"}
+</script>
+</head>
+<body>
+<div class="wrap wide">
+
+<nav class="nav" aria-label="Breadcrumb">
+<a href="/">← Gary Yang</a>
+<span class="crumb">Case study 01 / 03</span>
+<a href="/work/hubspot-reporting/">Next: Reporting dashboard →</a>
+</nav>
+
+<main>
+<header class="case-head">
+<div class="eyebrow purple">Now · Agentic reporting</div>
+<h1 class="case">Ask for a report. Get a working dashboard.</h1>
+<dl class="case-facts">
+<div><dt>Role</dt><dd>Senior Software Engineer, Agentic Reporting</dd></div>
+<div><dt>What I built</dt><dd>Agentic report and dashboard generation through conversation: backend integration with the reporting APIs, an MCP server that exposes reporting tools to the agent, and front-end artifact generation that renders each result as an HTML visualization.</dd></div>
+</dl>
+</header>
+
+<div class="app" data-inspect-root id="agent">
+
+<div class="app-main pad">
+<div class="dash-head" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div><div style="font-family: var(--display); font-size: 22px; font-weight: 600">Report builder</div><div class="faint" style="font-size: 13px">Sample data · nothing leaves your browser</div></div>
+<button class="inspect-toggle" data-inspect-toggle aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Inspect my work<span class="track"></span></button>
+</div>
+
+<div class="thread" id="thread" data-part="5" aria-live="polite">
+<button class="marker right" data-goto="5" aria-label="Build note 5">5</button>
+<div class="msg empty">Ask for a report or a dashboard. The agent plans, calls reporting tools through an MCP server, and renders the result right here in the conversation as an HTML report you can keep refining.</div>
+</div>
+
+<div class="chat" data-part="1">
+<button class="marker" data-goto="1" aria-label="Build note 1">1</button>
+<div class="suggest" id="suggest"></div>
+<form class="composer" id="composer">
+<label for="ask" style="position: absolute; left: -9999px">Ask for a report or dashboard</label>
+<input id="ask" autocomplete="off" placeholder="Ask for a report or dashboard…">
+<button type="submit" id="send">Send</button>
+</form>
+</div>
+</div>
+
+<aside class="app-side right agent-side" aria-label="Agent details">
+<section class="notes" aria-label="Build notes">
+<header><span class="count" data-note-count>Build notes</span><span style="display: flex; gap: 4px"><button class="nav-btn" data-note-prev aria-label="Previous note">‹</button><button class="nav-btn" data-note-next aria-label="Next note">›</button></span></header>
+<article class="note" data-note="1"><h3>Conversational UI</h3><div class="commit">feat(chat): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. streaming replies and tool steps, suggested prompts, follow-ups that edit the current report]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="2"><h3>Agent loop</h3><div class="commit">feat(agent): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. planning, tool selection, retries, keeping report state across turns]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="3"><h3>MCP server</h3><div class="commit">feat(mcp): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. reporting tools exposed over the Model Context Protocol, schemas, auth]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="4"><h3>Backend integration</h3><div class="commit">feat(api): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. connecting tools to the reporting query and save APIs, permission scoping]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="5"><h3>HTML artifact generation</h3><div class="commit">feat(artifacts): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. turning a report spec into a self-contained HTML visualization, sandboxed rendering]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+</section>
+
+<div class="pcard" data-part="2">
+<button class="marker" data-goto="2" aria-label="Build note 2">2</button>
+<div class="label-caps">Agent run</div>
+<div class="rail" id="rail"><span data-node="chat">Chat</span><span data-node="agent">Agent</span><span data-node="mcp">MCP</span><span data-node="api">API</span><span data-node="art">Render</span></div>
+<div class="steps" id="steps"><div><i>·</i>Waiting for a request</div></div>
+</div>
+<div class="pcard" data-part="3">
+<button class="marker" data-goto="3" aria-label="Build note 3">3</button>
+<div class="label-caps">MCP server · reporting tools</div>
+<div class="tools" id="tools"></div>
+</div>
+<div class="pcard" data-part="4">
+<button class="marker" data-goto="4" aria-label="Build note 4">4</button>
+<div class="label-caps" id="call-label">Backend call</div>
+<pre class="call" id="call">No calls yet.</pre>
+</div>
+</aside>
+
+</div>
+<noscript><p class="muted">The interactive demo needs JavaScript. The build notes above describe each part.</p></noscript>
+</main>
+</div>
+<script src="/assets/js/inspect.js" defer></script>
+<script src="/assets/js/agentic.js" defer></script>
+</body>
+</html>
