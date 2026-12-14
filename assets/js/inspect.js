@@ -28,7 +28,7 @@
     if (prev) prev.addEventListener('click', function () { show(current - 1); });
     if (next) next.addEventListener('click', function () { show(current + 1); });
 
-    setOn(true);
+    setOn(false); // off by default; visitors switch it on
     show(1);
   });
 })();
