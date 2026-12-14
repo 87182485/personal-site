@@ -1,0 +1,21 @@
+# Gary (Fanggeng) Yang
+
+> Senior software engineer based in Pittsburgh, PA. Architects high-performance interfaces and scalable data platforms: reporting dashboards at HubSpot and web-based 3D machine-learning labeling tools at Uber ATG and Aurora Innovation. Open to senior software engineer roles, from full-stack to frontend.
+
+- Also known as: Gary Yang, Fanggeng Yang
+- Experience: HubSpot (Senior Software Engineer, Reporting Dashboard); Aurora Innovation (Software Engineer, Labeling Platform); Uber ATG (Software Engineer, Labeling Platform)
+- Languages and tools: Python, Java, TypeScript, React, SVG/D3, WebGL, MySQL, Redis, Kafka, Docker, Kubernetes, AWS
+- Location: Pittsburgh, PA, USA
+
+## Pages
+
+- [Home](https://www.fanggengyang.com/): overview, experience and quick facts
+- [HubSpot reporting dashboard](https://www.fanggengyang.com/work/hubspot-reporting/): working replica of dashboard-level filters, KPI tiles, charts and drill-down, with build notes
+- [3D LiDAR labeling tool](https://www.fanggengyang.com/work/3d-labeling/): working replica of a browser-based point-cloud labeling tool from Uber ATG and Aurora, with build notes
+- [Full-stack lab](https://www.fanggengyang.com/lab/full-stack/): interactive request tracer through React, Java/Python services, Redis and MySQL
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/fanggengyang)
+- [GitHub](https://github.com/87182485)
+- [Medium](https://medium.com/@FanggengYang)

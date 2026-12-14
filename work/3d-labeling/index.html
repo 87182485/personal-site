@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D LiDAR Labeling Tool (Uber ATG, Aurora) — Gary (Fanggeng) Yang</title>
+<meta name="description" content="Case study: Gary (Fanggeng) Yang's work on web-based 3D labeling tools for self-driving ML at Uber ATG and Aurora Innovation — point-cloud viewer, cuboid tools, frame tracking and attribute editing, shown as a working replica.">
+<link rel="canonical" href="https://www.fanggengyang.com/work/3d-labeling/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.fanggengyang.com/work/3d-labeling/">
+<meta property="og:title" content="3D LiDAR Labeling Tool — Gary (Fanggeng) Yang">
+<meta property="og:description" content="A working replica of the browser-based 3D labeling tools I built at Uber ATG and Aurora, with notes on which parts I built.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"3D LiDAR labeling tool — case study","url":"https://www.fanggengyang.com/work/3d-labeling/","author":{"@type":"Person","name":"Gary Yang","alternateName":"Fanggeng Yang","url":"https://www.fanggengyang.com/"},"about":["3D point-cloud labeling","LiDAR","Autonomous vehicles","Machine learning data tooling","Uber ATG","Aurora Innovation"],"inLanguage":"en"}
+</script>
+</head>
+<body>
+<div class="wrap wide">
+
+<nav class="nav" aria-label="Breadcrumb">
+<a href="/">← Gary Yang</a>
+<span class="crumb">Case study 02 / 02</span>
+<a href="/lab/full-stack/">Next: Full-stack lab →</a>
+</nav>
+
+<main>
+<header class="case-head">
+<div class="eyebrow warm">Uber ATG → Aurora Innovation</div>
+<h1 class="case">Labeling the world in 3D, in a browser tab.</h1>
+<dl class="case-facts">
+<div><dt>Role</dt><dd>Software Engineer, Labeling Platform</dd></div>
+<div><dt>What I built</dt><dd>[Describe your work: point-cloud rendering, cuboid tools, frame tracking, QA flows]</dd></div>
+<div><dt>Outcome</dt><dd>[YOUR IMPACT — e.g. labeling throughput, frames labeled, labeler time saved]</dd></div>
+</dl>
+</header>
+
+<p class="callout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB454" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>A working replica with a simulated LiDAR scene. Turn on <strong>Inspect my work</strong> to see which parts I built — click a numbered marker to read the build notes.</span></p>
+
+<div class="app" data-inspect-root id="labeler">
+<div class="app-main">
+<div class="lab-bar">
+<div class="tools" data-part="1">
+<button class="marker" data-goto="1" aria-label="Build note 1">1</button>
+<button class="tb" id="add">+ Add cuboid</button>
+<button class="tb" id="del">Delete</button>
+<button class="tb" id="view-persp" aria-pressed="true">Perspective</button>
+<button class="tb" id="view-top" aria-pressed="false">Top-down</button>
+<button class="tb" id="zin" aria-label="Zoom in">+</button>
+<button class="tb" id="zout" aria-label="Zoom out">−</button>
+</div>
+<div class="row-actions">
+<span class="mono faint" style="font-size: 12px">Drag to orbit · click a box to select</span>
+<button class="inspect-toggle" data-inspect-toggle aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Inspect my work<span class="track"></span></button>
+</div>
+</div>
+<div class="viewport inset" data-part="2">
+<button class="marker inside" data-goto="2" aria-label="Build note 2">2</button>
+<canvas id="cloud" role="img" aria-label="Simulated LiDAR point cloud of a street with labeled 3D boxes around cars, a truck, pedestrians and a cyclist"></canvas>
+<div class="vp-legend" id="legend"></div>
+</div>
+<div class="timeline inset" data-part="3">
+<button class="marker" data-goto="3" aria-label="Build note 3">3</button>
+<button class="tb" id="prev" aria-label="Previous frame">‹</button>
+<button class="tb" id="play" style="min-width: 72px">Play</button>
+<button class="tb" id="next" aria-label="Next frame">›</button>
+<label for="scrub" id="frame-label">Frame 01 / 40</label>
+<input id="scrub" type="range" min="0" max="39" value="0">
+</div>
+</div>
+
+<aside class="app-side right" aria-label="Objects and build notes">
+<section class="notes" aria-label="Build notes">
+<header><span class="count" data-note-count>Build notes</span><span style="display: flex; gap: 4px"><button class="nav-btn" data-note-prev aria-label="Previous note">‹</button><button class="nav-btn" data-note-next aria-label="Next note">›</button></span></header>
+<article class="note" data-note="1"><h3>Annotation tools</h3><div class="commit">feat(cuboid): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. one-click cuboid creation, auto-fit to points, shortcuts]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="2"><h3>Point-cloud viewer</h3><div class="commit">perf(render): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. rendering large LiDAR sweeps in the browser, camera controls]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="3"><h3>Frame timeline &amp; tracking</h3><div class="commit">feat(tracking): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. interpolating boxes across frames, playback]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="4"><h3>Object list</h3><div class="commit">feat(objects): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. track IDs, search, review status]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+<article class="note" data-note="5"><h3>Attribute editor</h3><div class="commit">feat(attributes): [one-line summary of what you shipped]</div><p><b>My part:</b> [e.g. class taxonomy, precise size and heading edits, validation]</p><p><b>Impact:</b> [YOUR METRIC]</p></article>
+</section>
+
+<div data-part="4">
+<button class="marker right" data-goto="4" aria-label="Build note 4">4</button>
+<div class="label-caps" id="obj-count">Objects</div>
+<div id="objects" style="margin-top: 6px"></div>
+</div>
+
+<div class="props" data-part="5" id="props">
+<button class="marker right" data-goto="5" aria-label="Build note 5">5</button>
+<h3 id="sel-name" style="font-size: 18px; letter-spacing: 0">Car 1</h3>
+<div class="chips" id="classes" role="group" aria-label="Object class"></div>
+<div id="fields" style="display: flex; flex-direction: column; gap: 10px"></div>
+<p class="faint" style="font-size: 12px; line-height: 1.5">Track is interpolated across all 40 frames — edit once, it follows the object.</p>
+</div>
+</aside>
+</div>
+<noscript><p class="muted">The interactive 3D viewer needs JavaScript. The build notes above describe each part.</p></noscript>
+</main>
+</div>
+<script src="/assets/js/inspect.js" defer></script>
+<script src="/assets/js/labeling.js" defer></script>
+</body>
+</html>

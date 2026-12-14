@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-Stack Lab: Trace a Request — Gary (Fanggeng) Yang</title>
+<meta name="description" content="An interactive request tracer by Gary (Fanggeng) Yang: follow one click through a React client, Java and Python services, Redis cache and MySQL database, with the code at every layer.">
+<link rel="canonical" href="https://www.fanggengyang.com/lab/full-stack/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.fanggengyang.com/lab/full-stack/">
+<meta property="og:title" content="Full-Stack Lab: Trace a Request — Gary (Fanggeng) Yang">
+<meta property="og:description" content="Follow one click all the way to the database and back.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Full-stack lab: trace a request","url":"https://www.fanggengyang.com/lab/full-stack/","author":{"@type":"Person","name":"Gary Yang","alternateName":"Fanggeng Yang","url":"https://www.fanggengyang.com/"},"about":["Full-stack development","Python","Java","TypeScript","React","MySQL","Redis","Kafka","Docker","Kubernetes","AWS"],"inLanguage":"en"}
+</script>
+</head>
+<body>
+<div class="wrap wide">
+
+<nav class="nav" aria-label="Breadcrumb">
+<a href="/">← Gary Yang</a>
+<span class="crumb">Lab · Full stack</span>
+<a href="/work/hubspot-reporting/">Case studies →</a>
+</nav>
+
+<main>
+<header class="case-head">
+<div class="eyebrow teal">Full-stack lab</div>
+<h1 class="case">Follow one click all the way to the database and back.</h1>
+<p class="lede">I work across every layer below. Pick an action, flip the switches, and send the request — the trace shows where the time goes, and each layer shows the code that runs there.</p>
+</header>
+
+<div class="lab-panel" id="tracer">
+<div class="lab-controls">
+<div class="seg" id="scenarios" role="group" aria-label="Action"></div>
+<button class="switch" id="sw-cache" aria-pressed="false"><span>Cache</span><b>cold</b></button>
+<button class="switch" id="sw-query" aria-pressed="true"><span>Queries</span><b>batched</b></button>
+<button class="run" id="run"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span>Send request</span></button>
+</div>
+<div class="layers" id="layers"></div>
+<div class="two-up">
+<div class="tile trace-card">
+<div class="card-head"><span>Trace</span><span class="trace-total"><span class="faint" style="font-size: 13px; font-weight: 400">Total</span><b id="total">— ms</b></span></div>
+<div id="spans" style="display: flex; flex-direction: column; gap: 8px"></div>
+<div class="log" id="log" aria-live="polite"></div>
+</div>
+<div class="code-card">
+<header><span><i id="code-dot"></i><span id="code-file"></span></span><span id="code-layer"></span></header>
+<pre><code id="code"></code></pre>
+<footer id="code-note"></footer>
+</div>
+</div>
+<noscript><p class="muted">The request tracer needs JavaScript.</p></noscript>
+</div>
+
+<section class="section" style="padding-top: 56px" aria-labelledby="stack-h">
+<div class="section-head"><h2 id="stack-h">The stack, layer by layer</h2><span class="note">What I reach for, and where I've shipped it</span></div>
+<div class="stack-grid">
+<div class="stack-card"><h3><i style="background: #8EC9FF"></i>Frontend</h3><ul><li>TypeScript</li><li>React</li><li>SVG / D3</li><li>WebGL</li></ul><p>Shipped in: [e.g. HubSpot reporting UI, 3D labeling viewer]</p></div>
+<div class="stack-card"><h3><i style="background: #D3B3FF"></i>APIs &amp; services</h3><ul><li>Python</li><li>Java</li></ul><p>Shipped in: Java for the HubSpot reporting backend, Python for the AV labeling platform</p></div>
+<div class="stack-card"><h3><i style="background: #FFB454"></i>Data</h3><ul><li>MySQL</li><li>Redis</li><li>Kafka</li></ul><p>Shipped in: [pipeline, schema or query work]</p></div>
+<div class="stack-card"><h3><i style="background: #6FD6C2"></i>Infra &amp; delivery</h3><ul><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>CI/CD</li></ul><p>Shipped in: [deploys, monitoring, on-call you owned]</p></div>
+</div>
+</section>
+</main>
+</div>
+<script src="/assets/js/tracer.js" defer></script>
+</body>
+</html>
